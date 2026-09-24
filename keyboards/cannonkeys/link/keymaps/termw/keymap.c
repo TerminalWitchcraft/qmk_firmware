@@ -16,7 +16,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   KC_GRV,  KC_W,    KC_L,    KC_Y,    KC_P,  KC_B,                     KC_Z,    KC_F,   KC_O,    KC_U,    KC_DQT,  KC_BSPC,
   KC_LALT,  KC_C,    KC_R,    KC_S,    KC_T,  KC_G,                     KC_M,    KC_N,   KC_E,    KC_I,    KC_A,    KC_RCTL,
   KC_LCTL, KC_Q,    KC_J,    KC_V,    KC_D,  KC_K,   MS_BTN2, MS_BTN1, KC_X,    KC_H,   KC_COMM, KC_DOT,  KC_QUES, KC_RALT,
-           EC_NORM, QK_REPEAT_KEY, MT(MOD_LGUI, KC_ESC),  LT(_NUM, KC_SPC), KC_TAB,         OSM(MOD_LSFT), LT(_SYS, KC_BSPC), MT(MOD_RGUI, KC_ENT), QK_ALT_REPEAT_KEY, EC_SWAP
+           KC_LCTL, QK_REPEAT_KEY, MT(MOD_LGUI, KC_ESC),  LT(_NUM, KC_SPC), KC_TAB,         OSM(MOD_LSFT), LT(_SYS, KC_BSPC), MT(MOD_RGUI, KC_ENT), QK_ALT_REPEAT_KEY, KC_RALT
 ),
 
 
