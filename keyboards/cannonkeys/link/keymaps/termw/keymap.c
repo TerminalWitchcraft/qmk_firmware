@@ -89,6 +89,17 @@ const key_override_t *key_overrides[] = {
     &hash_dollar_override
 };
 
+// I run an OS-level Esc<->Caps swap (caps:swapescape / equivalent) on Linux and
+// macOS, but not Windows. Mirror that here: swap in firmware on Linux/macOS so
+// the two swaps cancel (this board types what its labels say) while the OS-level
+// swap still applies to other keyboards; leave Windows untouched. Mod-tap taps
+// (e.g. the left thumb MT(MOD_LGUI, KC_ESC)) pass through keycode_config(), so
+// the swap reaches the thumb Esc as well as the top-left KC_ESC.
+bool process_detected_host_os_user(os_variant_t os) {
+    keymap_config.swap_escape_capslock = (os == OS_LINUX || os == OS_MACOS);
+    return true;
+}
+
 /* ============================ Keyboard pet: Luna ============================
  * Adapted from HellSingCoder's Sofle "luna" (GPL-2.0). Sprites are 32x22 (3
  * pages). The Sofle renders them with a single oled_write_raw_P into a 32-wide
