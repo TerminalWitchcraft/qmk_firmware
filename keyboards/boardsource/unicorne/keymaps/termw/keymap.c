@@ -10,19 +10,8 @@
 #endif
 
 #define _BASE 0
-#define _GAME 1
+#define _SYS 1
 #define _NUM 2
-#define _NAV 3
-#define _MOUSE 4
-#define _SYS 5
-
-// Custom keycodes
-enum custom_keycodes {
-    // M_UPDIR = SAFE_RANGE,
-    VI_WQA = SAFE_RANGE,
-    VI_ZQ,
-    VI_W
-};
 
 /* THIS FILE WAS GENERATED!
  *
@@ -31,43 +20,27 @@ enum custom_keycodes {
  */
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
-    [_BASE] = LAYOUT_split_3x6_3(_______,   KC_W, KC_L, KC_Y, KC_P, KC_B,        KC_Z, KC_F, KC_O, KC_U, KC_DQT, MO(_SYS),
-                                 _______,   KC_C, CTL_T(KC_R), ALT_T(KC_S), GUI_T(KC_T), KC_G,        KC_M, GUI_T(KC_N), ALT_T(KC_E), CTL_T(KC_I), KC_A,   QK_LLCK,
-                                 _______,   KC_Q, KC_J, KC_V, KC_D, KC_K,        KC_X, KC_H, KC_COMM, KC_DOT, KC_QUES, DF(_GAME),
-                                            KC_ESC, LT(_NUM, KC_SPC), LT(_MOUSE, KC_TAB), OSM(MOD_LSFT),  LT(_NAV, KC_BSPC), KC_ENT),
-
-    [_GAME] = LAYOUT_split_3x6_3(KC_ESC, KC_W, KC_L, KC_Y, KC_P, KC_B,       KC_Z, KC_F, KC_O, KC_U, KC_DQT, MO(_SYS),
-                                 KC_RCTL, KC_C, KC_R, KC_S, KC_T, KC_G,        KC_M, GUI_T(KC_N), LALT_T(KC_E), CTL_T(KC_I), KC_A, QK_LLCK,
-                                 KC_P1,  KC_Q, KC_J, KC_V, KC_D, KC_K,       KC_X, KC_H, KC_COMM, KC_DOT, KC_QUES, DF(_BASE),
-                                                     KC_LALT, KC_SPC,  LSFT_T(KC_TAB),  LT(_MOUSE, KC_TAB),  LT(_NAV, KC_BSPC), KC_ENT),
-
-    [_NUM] = LAYOUT_split_3x6_3(_______, _______, _______, _______, _______, _______,     _______,  KC_P7, KC_P8, KC_P9, _______, _______,
-                                _______, _______, OSM(MOD_LCTL), OSM(MOD_LALT), OSM(MOD_LGUI), _______,      KC_P0,   KC_P4, KC_P5, KC_P6, _______, _______,
-                                _______, _______, _______, _______, _______,  _______,     _______,   KC_P1, KC_P2, KC_P3, _______, _______,
-                                                           _______, _______,  _______,     _______, _______, _______),
-
-    [_NAV] = LAYOUT_split_3x6_3(_______, G(KC_X), C(KC_U), C(KC_D), C(KC_P), VI_WQA,     _______,  _______, _______, _______, _______, _______,
-                                _______, KC_LEFT, KC_UP, KC_DOWN, KC_RIGHT, VI_ZQ,      _______,   OSM(MOD_RGUI), OSM(MOD_RALT), OSM(MOD_RCTL), _______, _______,
-                                _______, G(KC_A), KC_PGUP, KC_PGDN, C(KC_N),  VI_W,       _______,   _______, _______, _______, _______, _______,
-                                                           _______, _______,  _______,     _______, _______, _______),
-
-    [_SYS] = LAYOUT_split_3x6_3(QK_BOOT, _______, _______, _______, _______, _______,       RM_VALU, RM_HUEU, RM_SATU, RM_NEXT, RM_TOGG, QK_BOOT,
-                                _______,  _______, _______, _______, _______, _______,      RM_VALD, RM_HUED, RM_SATD, RM_PREV, CK_TOGG, _______,
-                                _______, _______,  _______, _______, _______, _______,      _______, _______, _______, _______, _______, _______,
-                                                           _______, _______, _______,       _______, _______, _______)
+    [_BASE] = LAYOUT_split_3x6_3(KC_GRV,   KC_W, KC_L, KC_Y, KC_P, KC_B,        KC_Z, KC_F, KC_O, KC_U, KC_DQT, KC_BSPC,
+                                 KC_LALT,   KC_C, KC_R, KC_S, KC_T, KC_G,        KC_M, KC_N, KC_E, KC_I, KC_A,   KC_RCTL,
+                                 KC_LCTL,   KC_Q, KC_J, KC_V, KC_D, KC_K,        KC_X, KC_H, KC_COMM, KC_DOT, KC_QUES, KC_RALT,
+                                            MT(MOD_LGUI, KC_ESC), LT(_NUM, KC_SPC), KC_TAB, OSM(MOD_LSFT),  LT(_SYS, KC_BSPC), MT(MOD_RGUI, KC_ENT)),
+[_SYS] = LAYOUT_split_3x6_3(
+  QK_BOOT, KC_TRNS,  KC_HOME,  KC_UP,  KC_END,  KC_TRNS,                    KC_TRNS,  KC_TRNS,  KC_TRNS,    KC_TRNS,   KC_TRNS,  KC_TRNS,
+  KC_TRNS, KC_TRNS,  KC_LEFT,  KC_DOWN,  KC_RIGHT,  KC_TRNS,                    KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS, KC_TRNS, KC_TRNS,
+  KC_TRNS, KC_TRNS,  KC_PGUP,  KC_TRNS,  KC_PGDN,  KC_TRNS,                 KC_TRNS,  OSM(MOD_RSFT),  OSM(MOD_RGUI), OSM(MOD_RALT),  OSM(MOD_RCTL), KC_TRNS,
+            KC_TRNS,  KC_TRNS,  KC_TRNS,                    KC_TRNS,  KC_TRNS,  KC_TRNS
+),
+[_NUM] = LAYOUT_split_3x6_3(
+  KC_TRNS, KC_TRNS, KC_TRNS,       KC_TRNS,       KC_TRNS,       KC_TRNS,                   KC_TRNS, KC_7,    KC_8,    KC_9,    KC_TRNS, KC_TRNS,
+  KC_TRNS, KC_TRNS,       KC_TRNS,       KC_TRNS,       KC_TRNS,       KC_TRNS,             KC_0,    KC_4,    KC_5,    KC_6,    KC_TRNS, KC_TRNS,
+  KC_TRNS, OSM(MOD_LCTL), OSM(MOD_LALT), OSM(MOD_LGUI), OSM(MOD_LSFT), KC_TRNS,             KC_TRNS, KC_1,    KC_2,    KC_3,    KC_TRNS, KC_TRNS,
+             KC_TRNS,       KC_TRNS,       KC_TRNS,                   KC_TRNS, KC_TRNS, KC_TRNS
+)
 };
 
-const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM =
-    LAYOUT(
-        'L', 'L', 'L', 'L', 'L', 'L',  'R', 'R', 'R', 'R', 'R', 'R',
-        'L', 'L', 'L', 'L', 'L', 'L',  'R', 'R', 'R', 'R', 'R', 'R',
-        'L', 'L', 'L', 'L', 'L', 'L',  'R', 'R', 'R', 'R', 'R', 'R',
-                       '*', '*', '*',  '*', '*', '*'
-    );
 
-
-// Alt + Backspace = Del
-const key_override_t delete_key_override = ko_make_basic(MOD_MASK_ALT, CTL_T(KC_BSPC), KC_DEL);
+// Alt + Backspace = Del (top-right KC_BSPC)
+const key_override_t delete_key_override = ko_make_basic(MOD_MASK_ALT, KC_BSPC, KC_DEL);
 // Shift + " = '
 const key_override_t quote_override = ko_make_basic(MOD_MASK_SHIFT, KC_DQT, KC_QUOT);
 // Shift + . = :
@@ -113,6 +86,17 @@ const key_override_t *key_overrides[] = {
     &hash_dollar_override
 };
 
+// I run an OS-level Esc<->Caps swap (caps:swapescape / equivalent) on Linux and
+// macOS, but not Windows. Mirror that here: swap in firmware on Linux/macOS so
+// the two swaps cancel (this board types what its labels say) while the OS-level
+// swap still applies to other keyboards; leave Windows untouched. Mod-tap taps
+// (e.g. the left thumb MT(MOD_LGUI, KC_ESC)) pass through keycode_config(), so
+// the swap reaches the thumb Esc as well.
+bool process_detected_host_os_user(os_variant_t os) {
+    keymap_config.swap_escape_capslock = (os == OS_LINUX || os == OS_MACOS);
+    return true;
+}
+
 #ifdef COMBO_MUST_TAP_PER_COMBO
 bool get_combo_must_tap(uint16_t combo_index, combo_t *combo) {
     // If you want all combos to be tap-only, just uncomment the next line
@@ -120,88 +104,12 @@ bool get_combo_must_tap(uint16_t combo_index, combo_t *combo) {
 }
 #endif
 
-// bool remember_last_key_user(uint16_t keycode, keyrecord_t* record,
-//                             uint8_t* remembered_mods) {
-//     switch (keycode) {
-//         case KC_A ... KC_Z:
-//             if ((*remembered_mods & ~MOD_MASK_SHIFT) == 0) {
-//                 *remembered_mods &= ~MOD_MASK_SHIFT;
-//             }
-//             break;
-//         case MAGIC_REPEAT:
-//             return false;
-//     }
-//     return true;  // Other keys can be repeated.
-// }
-//
-// uint16_t get_alt_repeat_key_keycode_user(uint16_t keycode, uint8_t mods) {
-//     switch (keycode) {
-//         case MS_WHLU: return MS_WHLD;
-//         case MS_WHLD: return MS_WHLU;
-//         case KC_ASTR: return KC_HASH;
-//         case KC_BSPC: return KC_DEL;
-//         case KC_KP_SLASH: return KC_ASTR;
-//         case KC_KP_ASTERISK: return KC_HASH;
-//         case KC_HASH: return KC_KP_ASTERISK;
-//         case KC_DOT: return M_UPDIR;
-//         case KC_TAB:
-//             {
-//                 bool shifted = (mods & MOD_MASK_SHIFT);
-//                 if (shifted) {        // If the last key was Shift + Tab,
-//                     return KC_TAB;    // ... the reverse is Tab.
-//                 } else {              // Otherwise, the last key was Tab,
-//                     return S(KC_TAB); // ... and the reverse is Shift + Tab.
-//                 }
-//             }
-//     }
-//     return KC_TRNS;
-// }
-
 bool combo_should_trigger(uint16_t combo_index, combo_t *combo, uint16_t keycode, keyrecord_t *record) {
-    if (layer_state_is(_MOUSE)) {
+    if (layer_state_is(_SYS)) {
         return false;
     }
     return true;
 }
-
-bool process_record_user(uint16_t keycode, keyrecord_t *record) {
-    switch (keycode) {
-        // case MAGIC_REPEAT:
-        //     if (record->tap.count) {
-        //         uint8_t mod_state = get_mods();
-        //         if (mod_state & MOD_MASK_SHIFT) {
-        //             del_mods(MOD_MASK_SHIFT);
-        //             alt_repeat_key_invoke(&record->event);
-        //             set_mods(mod_state);
-        //         } else {
-        //             repeat_key_invoke(&record->event);
-        //         }
-        //         return false;
-        //     }
-        //     return true;
-        // case M_UPDIR:
-        //     if (record->event.pressed) {
-        //         SEND_STRING("./");
-        //     }
-        //     return false;
-        case VI_W:
-            if (record->event.pressed) {
-                SEND_STRING(":w\n"); return true;
-            }
-            return false;
-        case VI_WQA:
-            if (record->event.pressed) {
-                SEND_STRING(":wqa\n"); return true;
-            }
-            return false;
-        case VI_ZQ:
-            if (record->event.pressed) {
-                SEND_STRING("ZQ"); return true;
-            }
-            return false;
-    }
-    return true; // Return true to allow QMK to process the key as normal (though in this case, we've replaced its behavior)
-};
 
 #ifdef OLED_ENABLE
 bool oled_task_user(void) {

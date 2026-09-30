@@ -57,7 +57,7 @@ uint16_t get_combo_term(uint16_t index, combo_t *combo) {
 // Key overrides (ported from boardsource/unicorne termw). Several triggers are
 // keycodes the ported combos emit (KC_AT, KC_PEQL, KC_PMNS, KC_KP_SLASH, ...),
 // so holding Shift while firing a combo yields the alternate symbol.
-const key_override_t delete_key_override         = ko_make_basic(MOD_MASK_ALT,   LT(2, KC_BSPC), KC_DEL);   // Alt + Backspace = Del (link backspace is LT(2, KC_BSPC))
+const key_override_t delete_key_override         = ko_make_basic(MOD_MASK_ALT,   KC_BSPC, KC_DEL);   // Alt + Backspace = Del (top-right KC_BSPC)
 const key_override_t quote_override              = ko_make_basic(MOD_MASK_SHIFT, KC_DQT,         KC_QUOT);  // Shift + " = '
 const key_override_t dot_colon_override          = ko_make_basic(MOD_MASK_SHIFT, KC_DOT,         KC_COLN);  // Shift + . = :
 const key_override_t comma_semicolon_override    = ko_make_basic(MOD_MASK_SHIFT, KC_COMM,        KC_SCLN);  // Shift + , = ;
