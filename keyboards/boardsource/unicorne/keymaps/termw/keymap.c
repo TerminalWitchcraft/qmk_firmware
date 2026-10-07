@@ -27,13 +27,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 [_SYS] = LAYOUT_split_3x6_3(
   QK_BOOT, KC_TRNS,  KC_HOME,  KC_UP,  KC_END,  KC_TRNS,                    KC_TRNS,  KC_TRNS,  KC_TRNS,    KC_TRNS,   KC_TRNS,  KC_TRNS,
   KC_TRNS, KC_TRNS,  KC_LEFT,  KC_DOWN,  KC_RIGHT,  KC_TRNS,                    KC_TRNS,  KC_TRNS,  KC_TRNS,  KC_TRNS, KC_TRNS, KC_TRNS,
-  KC_TRNS, KC_TRNS,  KC_PGUP,  KC_TRNS,  KC_PGDN,  KC_TRNS,                 KC_TRNS,  OSM(MOD_RSFT),  OSM(MOD_RGUI), OSM(MOD_RALT),  OSM(MOD_RCTL), KC_TRNS,
+  KC_TRNS, KC_TRNS,  KC_PGUP,  KC_TRNS,  KC_PGDN,  KC_TRNS,                 KC_TRNS,  OSM(MOD_RCTL),  OSM(MOD_RALT), OSM(MOD_RSFT),  OSM(MOD_RGUI), KC_TRNS,
             KC_TRNS,  KC_TRNS,  KC_TRNS,                    KC_TRNS,  KC_TRNS,  KC_TRNS
 ),
 [_NUM] = LAYOUT_split_3x6_3(
   KC_TRNS, KC_TRNS, KC_TRNS,       KC_TRNS,       KC_TRNS,       KC_TRNS,                   KC_TRNS, KC_7,    KC_8,    KC_9,    KC_TRNS, KC_TRNS,
   KC_TRNS, KC_TRNS,       KC_TRNS,       KC_TRNS,       KC_TRNS,       KC_TRNS,             KC_0,    KC_4,    KC_5,    KC_6,    KC_TRNS, KC_TRNS,
-  KC_TRNS, OSM(MOD_LCTL), OSM(MOD_LALT), OSM(MOD_LGUI), OSM(MOD_LSFT), KC_TRNS,             KC_TRNS, KC_1,    KC_2,    KC_3,    KC_TRNS, KC_TRNS,
+  KC_TRNS, OSM(MOD_LGUI), OSM(MOD_LSFT), OSM(MOD_LALT), OSM(MOD_LCTL), KC_TRNS,             KC_TRNS, KC_1,    KC_2,    KC_3,    KC_TRNS, KC_TRNS,
              KC_TRNS,       KC_TRNS,       KC_TRNS,                   KC_TRNS, KC_TRNS, KC_TRNS
 )
 };
