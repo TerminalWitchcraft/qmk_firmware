@@ -29,8 +29,7 @@
 
 // Caps Word. Toggled by double-tapping Shift (here the OSM Shift thumb key,
 // same as the corne).
-#define CAPS_WORD_INVERT_ON_SHIFT
-#define CAPS_WORD_IDLE_TIMEOUT 3000  // 3 seconds.
+#define CAPS_WORD_IDLE_TIMEOUT 2000  // 2 seconds.
 #define DOUBLE_TAP_SHIFT_TURNS_ON_CAPS_WORD
 
 // Sleep the OLED after this many ms with no input (burn-in protection); it wakes
